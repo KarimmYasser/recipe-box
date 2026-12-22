@@ -104,6 +104,9 @@ fun CollectionEntity.toDomain(): RecipeCollection {
     )
 }
 
+fun CollectionWithCount.toDomain(): RecipeCollection =
+    collection.toDomain().copy(recipeCount = recipeCount)
+
 fun RecipeCollection.toEntity(): CollectionEntity {
     return CollectionEntity(
         id = id,
