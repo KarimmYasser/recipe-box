@@ -1,7 +1,7 @@
 package com.example.recipebox.domain.usecase
 
 import com.example.recipebox.domain.repository.CollectionRepository
-import jakarta.inject.Inject
+import javax.inject.Inject
 
 
 class RemoveFromCollectionUseCase @Inject constructor(
