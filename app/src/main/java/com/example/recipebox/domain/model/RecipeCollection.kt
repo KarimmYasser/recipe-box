@@ -5,7 +5,7 @@ data class RecipeCollection(
     val name: String,
     val description: String = "",
     val image: String = "all",
-    val recipeIds: List<Long> = emptyList(),
+    val recipeCount: Int = 0,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )

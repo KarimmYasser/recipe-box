@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.collections.map
 
 @Singleton
 class CollectionRepositoryImpl @Inject constructor(
@@ -18,7 +17,7 @@ class CollectionRepositoryImpl @Inject constructor(
 ) : CollectionRepository {
     
     override fun getAllCollections(): Flow<List<RecipeCollection>> {
-        return collectionDao.getAllCollections().map { collections ->
+        return collectionDao.getAllCollectionsWithCount().map { collections ->
             collections.map { it.toDomain() }
         }
     }
@@ -54,5 +53,8 @@ class CollectionRepositoryImpl @Inject constructor(
         return collectionDao.getRecipesForCollection(collectionId)
             .map { recipes -> recipes.map { it.toDomain() } }
     }
+
+    override suspend fun isNameTaken(name: String, excludeId: Long): Boolean =
+        collectionDao.countWithName(name.trim(), excludeId) > 0
 
 }

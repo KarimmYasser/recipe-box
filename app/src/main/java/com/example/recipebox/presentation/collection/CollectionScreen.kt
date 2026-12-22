@@ -1,5 +1,7 @@
 package com.example.recipebox.presentation.collection
 
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -44,6 +46,15 @@ fun CollectionScreenRoute(
     viewModel: CollectionViewModel = hiltViewModel()
 ) {
     val ui by viewModel.ui.collectAsState()
+
+    // Show validation or database errors (duplicate name, empty name, etc.) once.
+    val context = LocalContext.current
+    LaunchedEffect(ui.error) {
+        ui.error?.let { message ->
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            viewModel.clearError()
+        }
+    }
 
     CollectionScreen(
         collections = ui.collections,
@@ -112,7 +123,7 @@ fun CollectionScreen(
                     CollectionCard(
                         name = c.name,
                         imageRes = c.image,
-                        recipeCount = c.recipeIds.size,
+                        recipeCount = c.recipeCount,
                         onClick = { onCollectionClick(c.id) },
                         onOpenClick = { onCollectionClick(c.id) }
                     )
@@ -275,10 +286,10 @@ fun getDrawableByName(name: String): Int = when (name.lowercase()) {
 @Composable
 private fun CollectionScreenPreview() {
     val dummy = listOf(
-        RecipeCollection(id = 1, name = "Pizza", image = "pizza", recipeIds = listOf(1,2)),
-        RecipeCollection(id = 2, name = "Pastry", image = "pastry", recipeIds = listOf(3)),
-        RecipeCollection(id = 3, name = "Soup", image = "soup_collection", recipeIds = listOf(4,5)),
-        RecipeCollection(id = 4, name = "Cake", image = "cake", recipeIds = listOf(6)),
+        RecipeCollection(id = 1, name = "Pizza", image = "pizza", recipeCount = 2),
+        RecipeCollection(id = 2, name = "Pastry", image = "pastry", recipeCount = 1),
+        RecipeCollection(id = 3, name = "Soup", image = "soup_collection", recipeCount = 2),
+        RecipeCollection(id = 4, name = "Cake", image = "cake", recipeCount = 1),
     )
     RecipeBoxTheme {
         CollectionScreen(

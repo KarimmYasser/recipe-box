@@ -1,5 +1,7 @@
 package com.example.recipebox.presentation.collection
 
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -52,6 +54,15 @@ fun CollectionDetailScreen(
 ) {
     val ui by viewModel.ui.collectAsState()
     val recipes by viewModel.recipes.collectAsState()
+
+    // Show validation or database errors (duplicate name, empty name, etc.) once.
+    val context = LocalContext.current
+    LaunchedEffect(ui.error) {
+        ui.error?.let { message ->
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            viewModel.clearError()
+        }
+    }
 
     LaunchedEffect(collectionId) { viewModel.loadRecipesForCollection(collectionId) }
 

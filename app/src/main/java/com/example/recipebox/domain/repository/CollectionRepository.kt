@@ -13,4 +13,7 @@ interface CollectionRepository {
     suspend fun addRecipeToCollection(recipeId: Long, collectionId: Long)
     suspend fun removeRecipeFromCollection(recipeId: Long, collectionId: Long)
     fun getRecipesInCollection(collectionId: Long): Flow<List<Recipe>>
+
+    /** True if another collection already uses this name (ignoring case). */
+    suspend fun isNameTaken(name: String, excludeId: Long = 0): Boolean
 }
